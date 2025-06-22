@@ -1,2 +1,25 @@
 You have 18 unapplied migration(s). Your project may not work properly until you apply the migrations for app(s): admin, auth, contenttypes, sessions.
 Run 'python manage.py migrate' to apply them.
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'your_email@gmail.com'
+EMAIL_HOST_PASSWORD = 'your_app_password'
+
+
+mkdir -p taskapp/management/commands
+touch taskapp/management/__init__.py
+touch taskapp/management/commands/__init__.py
+
+crontab to send remainders
+0 * * * * /path/to/your/venv/bin/python /path/to/your/project/manage.py send_reminders
+
+
+4. [Optional] Customize Reminder Frequency per User
+
+You can extend your User model with a reminder_frequency field (e.g., daily, hourly), and filter tasks accordingly.
+
+Let me know if you'd like to add that feature too.

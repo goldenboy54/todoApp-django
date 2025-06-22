@@ -3,6 +3,7 @@ from django.db import models
 
 class CustomUser(AbstractUser):
     email = models.EmailField(unique=True)
+    full_name = models.CharField(max_length=150, blank=True)
     # Add any additional fields here, for example:
     phone = models.CharField(max_length=15, blank=True, null=True)
 
