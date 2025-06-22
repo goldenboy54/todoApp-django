@@ -20,5 +20,7 @@ from django.urls import path,include
 urlpatterns = [
     path('admin/', admin.site.urls),
     # Include the URLs from the todo app
-    path('', include('taskapp.urls')),
+    path('', include('userapp.urls')),
+    path('tasks/', include('taskapp.urls')),
+
 ]
