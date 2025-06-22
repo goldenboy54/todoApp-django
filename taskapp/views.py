@@ -1,13 +1,40 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
+from django.db.models import Count 
 from .models import Task
 from .forms import TaskForm
 
 @login_required
 def dashboard(request):
-    tasks = Task.objects.filter(user=request.user).order_by('due_date')
-    return render(request, 'taskapp/dashboard.html', {'tasks': tasks})
+    user = request.user
+    tasks = Task.objects.filter(user=user).order_by('due_date')
+    # Filter tasks based on status
+    status = request.GET.get('status')
+    if status == 'completed':
+        tasks = tasks.filter(completed=True)
+    elif status == 'pending':
+        tasks = tasks.filter(completed=False)
+    elif status == 'overdue':
+        tasks = tasks.filter(completed=False, due_date__lt=timezone.now())
+    
+    # Count tasks for the dashboard
+    total_tasks = Task.objects.filter(user=user).count()
+    completed_tasks = Task.objects.filter(user=user, completed=True).count()
+    pending_tasks = Task.objects.filter(user=user, completed=False).count()
+    overdue_tasks = Task.objects.filter(user=user, completed=False, due_date__lt=timezone.now()).count()
+
+    # Prepare context for rendering
+    context = {
+        'tasks': tasks,
+        'total_tasks': total_tasks,
+        'completed_tasks': completed_tasks,
+        'pending_tasks': pending_tasks,
+        'overdue_tasks': overdue_tasks,
+        'status': status,
+    }
+
+    return render(request, 'taskapp/dashboard.html', context)
 
 @login_required
 def create_task(request):

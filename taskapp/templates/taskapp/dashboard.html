@@ -2,11 +2,54 @@
 {% block title %}My Tasks{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2>Your Tasks</h2>
+<div class="row mb-4">
+    <!-- Summary Cards -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5>Total Tasks</h5>
+                <h3>{{ total_tasks }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5>Completed</h5>
+                <h3>{{ completed_tasks }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5>Pending</h5>
+                <h3>{{ pending_tasks }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <h5>Overdue</h5>
+                <h3>{{ overdue_tasks }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <a href="{% url 'task-dashboard' %}" class="btn btn-outline-secondary {% if not status %}active{% endif %}">All</a>
+        <a href="?status=completed" class="btn btn-outline-success {% if status == 'completed' %}active{% endif %}">Completed</a>
+        <a href="?status=pending" class="btn btn-outline-warning {% if status == 'pending' %}active{% endif %}">Pending</a>
+        <a href="?status=overdue" class="btn btn-outline-danger {% if status == 'overdue' %}active{% endif %}">Overdue</a>
+    </div>
     <a href="{% url 'task-create' %}" class="btn btn-primary">+ Add Task</a>
 </div>
 
+<!-- Task List -->
 {% if tasks %}
     <div class="table-responsive">
         <table class="table table-hover align-middle">
@@ -21,13 +64,11 @@
             </thead>
             <tbody>
                 {% for task in tasks %}
-                <tr class="{% if task.completed %}table-success{% endif %}">
+                <tr class="{% if task.completed %}table-success{% elif task.due_date < now %}table-danger{% endif %}">
                     <td>{{ task.title }}</td>
                     <td>{{ task.due_date }}</td>
                     <td>
-                        <span class="badge bg-{{ task.priority|lower }}">
-                            {{ task.priority }}
-                        </span>
+                        <span class="badge bg-{{ task.priority|lower }}">{{ task.priority }}</span>
                     </td>
                     <td>
                         {% if task.completed %}
@@ -49,6 +90,6 @@
         </table>
     </div>
 {% else %}
-    <div class="alert alert-info">You have no tasks yet.</div>
+    <div class="alert alert-info">No tasks found for this filter.</div>
 {% endif %}
 {% endblock %}
