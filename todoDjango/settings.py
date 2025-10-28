@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'userapp.apps.UserappConfig',
     'taskapp.apps.TaskappConfig',
+    'koboApi.apps.KoboapiConfig',
 ]
 
 MIDDLEWARE = [
@@ -162,3 +163,8 @@ EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', 'False') == 'True'
 EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', '')
 EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 '''
+
+# KoboToolbox config (do not store secrets in repo; use environment variables)
+KOBO_BASE_URL = os.environ.get("KOBO_BASE_URL", "https://kf.kobotoolbox.org")
+KOBO_TOKEN = os.environ.get("KOBO_TOKEN")
+KOBO_ASSET_UID = os.environ.get("KOBO_ASSET_UID")
