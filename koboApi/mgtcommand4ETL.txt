@@ -1,0 +1,12 @@
+# koboApi/management/commands/kobo_etl.py
+from django.core.management.base import BaseCommand
+from koboApi.views import kobo_home  # or refactor ETL into a service function you can call
+# Better: move the ETL body into koboApi/services.py, import and call it here.
+
+class Command(BaseCommand):
+    help = "Run Kobo ETL (extract, transform, load) without rendering the web view."
+
+    def handle(self, *args, **opts):
+        # call the same ETL service used by the view
+        # print stats to stdout / logging
+        pass

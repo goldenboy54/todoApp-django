@@ -168,3 +168,15 @@ EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', '')
 KOBO_BASE_URL = os.environ.get("KOBO_BASE_URL", "https://kf.kobotoolbox.org")
 KOBO_TOKEN = os.environ.get("KOBO_TOKEN")
 KOBO_ASSET_UID = os.environ.get("KOBO_ASSET_UID")
+
+# Example of updating or creating Kobo submissions
+# for obj in objs:
+#     KoboSubmission.objects.update_or_create(
+#         # Specify your unique field(s) here
+#         unique_field=obj.unique_field,
+#         defaults={
+#             'field1': obj.field1,
+#             'field2': obj.field2,
+#             # ... other fields
+#         }
+#     )
